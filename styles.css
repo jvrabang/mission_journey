@@ -412,8 +412,8 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .baptisms-page .assignment-table-scroll { margin-top: 28px; }
 #mission-letters-preview .baptisms-page :is(th, td):last-child { width: 128px; }
 #mission-letters-preview .baptisms-page td { vertical-align: middle; }
-#mission-letters-preview .baptisms-page td a { display: inline-block; vertical-align: middle; }
-#mission-letters-preview .baptisms-page td img {
+#mission-letters-preview .baptism-photo { display: inline-block; vertical-align: middle; overflow: hidden; border-radius: 3px; }
+#mission-letters-preview .baptism-photo img {
   display: block;
   width: 100px;
   height: 75px;
@@ -438,9 +438,9 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  #mission-letters-preview .companion-photo img { transition: transform 180ms ease-out; }
-  #mission-letters-preview .companion-photo:focus-visible img { transform: scale(1.1); }
+  #mission-letters-preview :is(.companion-photo, .baptism-photo) img { transition: transform 180ms ease-out; }
+  #mission-letters-preview :is(.companion-photo, .baptism-photo):focus-visible img { transform: scale(1.1); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #mission-letters-preview .companion-photo:hover img { transform: scale(1.1); }
+  #mission-letters-preview :is(.companion-photo, .baptism-photo):hover img { transform: scale(1.1); }
 }
