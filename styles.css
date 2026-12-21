@@ -237,3 +237,16 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 
 #mission-letters-preview .reply-image { display: block; width: fit-content; max-width: 100%; margin-top: 8px; }
 #mission-letters-preview .reply-image img { display: block; max-width: 100%; height: auto; }
+
+#mission-letters-preview .letter-photos .video-thumbnail { overflow: hidden; }
+#mission-letters-preview .video-thumbnail:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mission-letters-preview .video-thumbnail img { transition: transform 160ms ease-out; }
+  #mission-letters-preview .video-thumbnail:focus-visible img { transform: scale(1.035); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #mission-letters-preview .video-thumbnail:hover img { transform: scale(1.035); }
+}
