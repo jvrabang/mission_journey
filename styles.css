@@ -1,0 +1,201 @@
+body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .site-header { max-width: 1080px; margin: 0 auto; }
+
+  #mission-letters-preview {
+    color-scheme: light;
+    --paper: #ffffff;
+    --sheet: #ffffff;
+    --ink: #132847;
+    --secondary-ink: #4b5b70;
+    --rule: #dce3ec;
+    --blue: #17678a;
+    --on-blue: #ffffff;
+    --gold: #b28b47;
+    --gold-text: #785a28;
+    --gutter: clamp(17px, 5.5%, 54px);
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.6 "DM Sans", system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  #mission-letters-preview * { box-sizing: border-box; }
+  #mission-letters-preview a { color: var(--blue); }
+  #mission-letters-preview .site-header {
+    border-bottom: 1px solid var(--rule);
+    padding: 13px var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+  #mission-letters-preview .site-header a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 9px;
+    font-weight: 650;
+  }
+  #mission-letters-preview .brand { font: 600 23px/1.1 Georgia, serif; }
+  #mission-letters-preview .brand span { color: var(--gold-text); font: 22px/1 system-ui, sans-serif; }
+  #mission-letters-preview .nav-link { font-size: 13px; }
+  #mission-letters-preview .welcome {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(22px, 5vw, 64px);
+    padding: clamp(30px, 5vw, 53px) var(--gutter);
+  }
+  #mission-letters-preview .eyebrow {
+    margin: 0 0 16px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    color: var(--gold-text);
+  }
+  #mission-letters-preview h1,
+  #mission-letters-preview h2 {
+    margin: 0;
+    color: var(--blue);
+    font-family: Georgia, serif;
+    font-weight: 400;
+  }
+  #mission-letters-preview h1 { font-size: clamp(40px, 8.2vw, 84px); line-height: .98; letter-spacing: -.065em; }
+  #mission-letters-preview h1 span { color: var(--gold); }
+  #mission-letters-preview .welcome-text { margin: 24px 0; max-width: 36ch; font-size: clamp(14px, 2vw, 17px); color: var(--secondary-ink); }
+  #mission-letters-preview .browse {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 18px;
+    padding: 9px 16px;
+    background: var(--blue);
+    color: var(--on-blue);
+    border-radius: 3px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  #mission-letters-preview .browse:hover,
+  #mission-letters-preview .site-header a:hover { text-decoration: underline; }
+  #mission-letters-preview .cover {
+    width: min(100%, 315px);
+    justify-self: center;
+    margin: 0;
+    padding: 9px;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    box-shadow: 0 14px 26px color-mix(in srgb, var(--ink) 13%, transparent);
+  }
+  #mission-letters-preview .cover-frame { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #e8eff3; }
+  #mission-letters-preview .cover-slide {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .65s ease;
+  }
+  #mission-letters-preview .cover-slide.current { opacity: 1; }
+  #mission-letters-preview .cover figcaption { align-items: center; }
+  #mission-letters-preview .photo-caption { flex: 0 0 100%; min-height: 3.1em; margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  #mission-letters-preview .photo-actions { display: flex; gap: 4px; }
+  #mission-letters-preview .photo-actions button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 4px 6px;
+    font: inherit;
+    color: var(--blue);
+    border: 0;
+    background: transparent;
+  }
+  #mission-letters-preview .photo-actions button:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) {
+    #mission-letters-preview .cover-slide { transition: none; }
+  }
+  #mission-letters-preview figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 8px;
+    padding: 8px 2px 0;
+    color: var(--secondary-ink);
+    font-size: 11px;
+  }
+  #mission-letters-preview .mission-introduction {
+    display: grid;
+    grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 16px 35px;
+    padding: 30px var(--gutter) 36px;
+    border-top: 1px solid var(--rule);
+  }
+  #mission-letters-preview .mission-introduction h2 {
+    font-size: clamp(27px, 4vw, 39px);
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+  #mission-letters-preview .mission-introduction-text {
+    max-width: 64ch;
+    color: var(--secondary-ink);
+  }
+  #mission-letters-preview .mission-introduction-text p { margin: 0 0 13px; }
+  #mission-letters-preview .mission-introduction-text p:last-child { margin-bottom: 0; }
+  @media (max-width: 570px) {
+    #mission-letters-preview .mission-introduction { grid-template-columns: minmax(0, 1fr); }
+  }
+  #mission-letters-preview .archive {
+    background: var(--sheet);
+    border-top: 2px solid var(--gold);
+    padding: clamp(21px, 4vw, 35px) var(--gutter) 32px;
+  }
+  #mission-letters-preview .archive-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 15px; }
+  #mission-letters-preview .archive-heading h2 { font-size: clamp(27px, 4vw, 39px); line-height: 1.12; letter-spacing: -.04em; }
+  #mission-letters-preview .archive-heading p { margin: 0; color: var(--secondary-ink); font-size: 12px; }
+  #mission-letters-preview .archive-link {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 30px;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    padding: 10px 0;
+    color: var(--ink);
+    text-decoration: none;
+    border-top: 1px solid var(--rule);
+  }
+  #mission-letters-preview .archive-link:last-child { border-bottom: 1px solid var(--rule); }
+  #mission-letters-preview .archive-link:hover .subject { text-decoration: underline; text-underline-offset: .15em; }
+  #mission-letters-preview .archive-link time { font-size: 12px; color: var(--secondary-ink); }
+  #mission-letters-preview .subject { font: 19px/1.32 Georgia, serif; }
+  #mission-letters-preview .subject small { display: inline-block; margin-inline-start: 7px; color: var(--secondary-ink); font: 12px/1.4 system-ui, sans-serif; }
+  #mission-letters-preview .row-arrow { color: var(--blue); justify-self: end; }
+  #mission-letters-preview [hidden] { display: none; }
+  #mission-letters-preview .letter { box-sizing: content-box; max-width: 660px; margin: 0 auto; padding: 25px var(--gutter) 50px; font-size: 16px; line-height: 1.72; }
+  #mission-letters-preview .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; }
+  #mission-letters-preview .letter-header { padding: 20px 0; margin-bottom: 26px; border-bottom: 1px solid var(--rule); }
+  #mission-letters-preview .letter-header time { color: var(--secondary-ink); font-size: 13px; }
+  #mission-letters-preview .letter-header h1 { margin-top: 7px; font-size: clamp(32px, 5.5vw, 55px); line-height: 1.09; letter-spacing: -.04em; }
+  #mission-letters-preview .letter h3 { margin: 24px 0 8px; font: 600 19px/1.3 Georgia, serif; }
+  #mission-letters-preview blockquote { margin: 12px 0 18px; border-left: 2px solid var(--gold); padding-left: 14px; }
+  #mission-letters-preview .letter-gallery { display: grid; gap: 24px; margin: 14px 0 24px; }
+  #mission-letters-preview .letter-gallery figure { margin: 0; width: fit-content; max-width: 100%; }
+  #mission-letters-preview .letter-gallery img { display: block; max-width: 100%; height: auto; }
+  #mission-letters-preview .letter p { margin: 0 0 14px; }
+  @media (max-width: 570px) {
+    #mission-letters-preview .welcome { grid-template-columns: minmax(0,1fr); }
+    #mission-letters-preview .cover { width: min(100%, 270px); justify-self: start; }
+    #mission-letters-preview .archive-link { grid-template-columns: minmax(0,1fr) 24px; gap: 4px 10px; }
+    #mission-letters-preview .archive-link time { grid-column: 1; }
+    #mission-letters-preview .subject { grid-area: 2 / 1; }
+    #mission-letters-preview .row-arrow { grid-area: 1 / 2 / 3; }
+  }
+
+#mission-letters-preview .letter h2 { font-size: 1.55rem; margin: 29px 0 10px; line-height: 1.3; }
+#mission-letters-preview .letter-photos { margin: 22px 0 26px; display: grid; gap: 10px; }
+#mission-letters-preview .letter-photos figure { margin: 0; }
+#mission-letters-preview .letter-photos a { display: inline-block; max-width: 100%; vertical-align: top; }
+#mission-letters-preview .letter-photos img { max-width: 100%; height: auto; display: block; }
+#mission-letters-preview .letter-photos .photo-note { margin: 0; color: var(--secondary-ink); font-size: 0.9rem; }
+#mission-letters-preview .letter a { overflow-wrap: anywhere; }
+#mission-letters-preview .letter-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); }
