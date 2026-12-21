@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letters Received | Mission Letters</title>
+  <link rel="stylesheet" href="styles.css?v=received-preview">
+  <link rel="stylesheet" href="letters-received.css?v=light-paper">
+  <script src="letters-received.js?v=scrapbook" defer></script>
+</head>
+<body>
+<div id="mission-letters-preview">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-tab" href="index.html"><span class="nav-icon nav-icon-letters" aria-hidden="true">✉</span>Mission Letters</a>
+      <a class="site-tab" href="mission-assignments.html"><span class="nav-icon nav-icon-assignments" aria-hidden="true">☷</span>Mission Assignments</a>
+      <a class="site-tab" href="people-baptized.html"><span class="nav-icon nav-icon-baptisms" aria-hidden="true">≋</span>People Baptized</a>
+      <a class="site-tab" href="letters-received.html" aria-current="page"><span class="nav-icon" aria-hidden="true">↙</span>Letters Received</a>
+    </nav>
+    <a class="nav-link" href="index.html#mission-letter-archive">The archive <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="received">
+    <header class="received-heading">
+      <h1>Letters Received</h1>
+      <p>Handwritten notes from mission companions. Select a letter to see it up close.</p>
+    </header>
+    <ul class="received-scrapbook" aria-label="Handwritten letters"></ul>
+  </main>
+
+  <dialog class="received-dialog" aria-labelledby="received-dialog-title">
+    <div class="received-dialog-head">
+      <h2 id="received-dialog-title"></h2>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </div>
+    <div class="received-dialog-body"></div>
+  </dialog>
+</div>
+</body>
+</html>
