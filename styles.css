@@ -313,7 +313,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 }
 #mission-letters-preview .companion-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
   gap: 12px;
   margin: 0 0 20px;
   padding: 0;
@@ -328,8 +328,6 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .companion-photo-placeholder {
   display: grid;
   place-items: center;
-  min-height: 84px;
-  aspect-ratio: 4 / 3;
   padding: 8px;
   background: #edf3f7;
   color: var(--secondary-ink);
@@ -344,14 +342,28 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 }
 
 #mission-letters-preview .companion-photo-placeholder,
-#mission-letters-preview .companion-photo { aspect-ratio: 3 / 4; }
-#mission-letters-preview .companion-photo { display: block; background: #edf3f7; }
+#mission-letters-preview .companion-photo { aspect-ratio: 1; }
+#mission-letters-preview .companion-photo { display: block; position: relative; background: #edf3f7; }
 #mission-letters-preview .companion-photo img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
+
+/* Keep both companions in view when framing the original photo as a square. */
+#mission-letters-preview #tyler-j-echard img { object-position: center 5%; }
+#mission-letters-preview #gabriel-t-davis img { object-position: 44% center; }
+#mission-letters-preview #kouta-b-morata img { object-position: 32% center; }
+#mission-letters-preview #james-kyle-b-illorin img { object-position: 41% center; }
+#mission-letters-preview #angel-m-camposano img { object-position: 30% center; }
+#mission-letters-preview #lehi-o-gomez img { object-position: 25% center; }
+#mission-letters-preview #khing-d-escoton img { object-position: 60% center; }
+#mission-letters-preview #john-dave-a-ugay img { object-position: 70% center; }
+#mission-letters-preview #kevin-i-gatchalian img { object-position: 37% center; }
+
 #mission-letters-preview .companion-grid li:target {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
