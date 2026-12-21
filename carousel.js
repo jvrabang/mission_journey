@@ -326,9 +326,11 @@
     const leaving = layers[currentLayer];
     loading = true;
     try {
-      entering.src = source;
-      await entering.decode();
-      entering.alt = description;
+      const image = entering.querySelector('img');
+      image.src = source;
+      await image.decode();
+      image.alt = description;
+      entering.style.setProperty('--slide-background', `url("${source}")`);
       caption.textContent = shortenCaption(originalCaption || description);
       entering.removeAttribute('aria-hidden');
       entering.classList.add('current');

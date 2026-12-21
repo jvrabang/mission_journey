@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Missionary letters and photographs from Elder JV Rabang’s service from February 2020 to March 2022.">
   <title>Letters from My Mission</title>
-  <link rel="stylesheet" href="styles.css?v=missionary-purpose">
-  <script src="carousel.js?v=short-captions" defer></script>
+  <link rel="stylesheet" href="styles.css?v=full-photo-carousel">
+  <script src="carousel.js?v=full-photo" defer></script>
 </head>
 <body>
 <div id="mission-letters-preview">
@@ -33,8 +33,12 @@
       </div>
       <figure class="cover" aria-label="Mission photo carousel">
         <div class="cover-frame">
-          <img class="cover-slide current" src="photos/02-image1.jpg" alt="Snow-covered mountains seen through the windows at the Provo Missionary Training Center">
-          <img class="cover-slide" alt="" aria-hidden="true">
+          <div class="cover-slide current" style="--slide-background: url('photos/02-image1.jpg')">
+            <img src="photos/02-image1.jpg" alt="Snow-covered mountains seen through the windows at the Provo Missionary Training Center">
+          </div>
+          <div class="cover-slide" aria-hidden="true">
+            <img alt="">
+          </div>
         </div>
         <figcaption>
           <p class="photo-caption">View outside roboye'ng (our) classroom. If this doesn't inspire you to give your best in learning…</p>
