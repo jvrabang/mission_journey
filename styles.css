@@ -332,46 +332,6 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .assignments-page tbody tr:nth-child(even) { background: #f7f9fb; }
 #mission-letters-preview .assignments-page tbody tr:last-child td { border-bottom: 0; }
 #mission-letters-preview .assignments-page time { white-space: nowrap; }
-#mission-letters-preview .companion-photos {
-  border-top: 2px solid var(--gold);
-  padding-top: 22px;
-}
-#mission-letters-preview .companion-group h3 {
-  margin: 20px 0 10px;
-  font-size: 15px;
-}
-#mission-letters-preview .companion-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
-  gap: 12px;
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-}
-#mission-letters-preview .companion-grid li {
-  min-width: 0;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  overflow: hidden;
-}
-#mission-letters-preview .companion-photo-placeholder {
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  background: #edf3f7;
-  color: var(--secondary-ink);
-  font-size: 12px;
-  text-align: center;
-}
-#mission-letters-preview .companion-name {
-  display: block;
-  padding: 8px 10px;
-  font-size: 13px;
-  font-weight: 650;
-}
-
-#mission-letters-preview .companion-photo-placeholder,
-#mission-letters-preview .companion-photo { aspect-ratio: 1; }
 #mission-letters-preview .companion-photo { display: block; position: relative; overflow: hidden; background: #edf3f7; }
 #mission-letters-preview .companion-photo img {
   display: block;
@@ -383,31 +343,15 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 }
 
 /* Keep both companions in view when framing the original photo as a square. */
-#mission-letters-preview :is(#tyler-j-echard, [data-companion="tyler-j-echard"]) img { object-position: center 5%; }
-/* The subjects in this image are too far apart for a square crop. */
-#mission-letters-preview #gabriel-t-davis .companion-photo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: center / cover no-repeat url("companion-photos/gabriel-t-davis.png");
-  filter: blur(14px);
-  opacity: .38;
-}
-#mission-letters-preview :is(#gabriel-t-davis, [data-companion="gabriel-t-davis"]) img { object-fit: contain; }
-#mission-letters-preview :is(#kouta-b-morata, [data-companion="kouta-b-morata"]) img { object-position: 32% center; }
-#mission-letters-preview :is(#james-kyle-b-illorin, [data-companion="james-kyle-b-illorin"]) img { object-position: 41% center; }
-#mission-letters-preview :is(#angel-m-camposano, [data-companion="angel-m-camposano"]) img { object-position: 30% center; }
-#mission-letters-preview :is(#lehi-o-gomez, [data-companion="lehi-o-gomez"]) img { object-position: 25% center; }
-#mission-letters-preview :is(#khing-d-escoton, [data-companion="khing-d-escoton"]) img { object-position: 60% center; }
-#mission-letters-preview :is(#john-dave-a-ugay, [data-companion="john-dave-a-ugay"]) img { object-position: 70% center; }
-#mission-letters-preview :is(#kevin-i-gatchalian, [data-companion="kevin-i-gatchalian"]) img { object-position: 37% center; }
-
-#mission-letters-preview .companion-grid li:target {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-  scroll-margin-block: 20px;
-}
-
+#mission-letters-preview [data-companion="tyler-j-echard"] img { object-position: center 5%; }
+#mission-letters-preview [data-companion="gabriel-t-davis"] img { object-fit: contain; }
+#mission-letters-preview [data-companion="kouta-b-morata"] img { object-position: 32% center; }
+#mission-letters-preview [data-companion="james-kyle-b-illorin"] img { object-position: 41% center; }
+#mission-letters-preview [data-companion="angel-m-camposano"] img { object-position: 30% center; }
+#mission-letters-preview [data-companion="lehi-o-gomez"] img { object-position: 25% center; }
+#mission-letters-preview [data-companion="khing-d-escoton"] img { object-position: 60% center; }
+#mission-letters-preview [data-companion="john-dave-a-ugay"] img { object-position: 70% center; }
+#mission-letters-preview [data-companion="kevin-i-gatchalian"] img { object-position: 37% center; }
 
 #mission-letters-preview .baptisms-page .assignment-table-scroll { margin-top: 28px; }
 #mission-letters-preview .baptisms-page :is(th, td):last-child { width: 128px; }
@@ -437,10 +381,18 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  #mission-letters-preview :is(.companion-photo, .baptism-photo) img { transition: transform 180ms ease-out; }
-  #mission-letters-preview :is(.companion-photo, .baptism-photo):focus-visible img { transform: scale(1.1); }
+#mission-letters-preview .photo-preview {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 8px 26px rgb(19 40 71 / 22%);
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  #mission-letters-preview :is(.companion-photo, .baptism-photo):hover img { transform: scale(1.1); }
+#mission-letters-preview .photo-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
