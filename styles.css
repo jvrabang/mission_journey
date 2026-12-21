@@ -527,3 +527,52 @@ body { margin: 0; }
   border-radius: 2px;
   background: #111;
 }
+
+#mission-letters-preview .landing-music-tab {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: 0;
+  inset-block-end: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#mission-letters-preview .landing-music-tab button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #fff;
+  border-inline-end: 0;
+  border-radius: 6px 0 0 6px;
+  background: var(--blue);
+  color: #fff;
+  font: 650 13px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#mission-letters-preview .landing-music-tab button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#mission-letters-preview .music-toggle-icon {
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+  border-block: 6px solid transparent;
+  border-inline-start: 9px solid currentColor;
+}
+#mission-letters-preview [data-playing] .music-toggle-icon {
+  border-block: 0;
+  border-inline: 3px solid currentColor;
+}
+#mission-letters-preview #landing-music-status {
+  margin: 0;
+  max-width: 14em;
+  padding: 5px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12px;
+}
