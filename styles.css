@@ -257,7 +257,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   align-items: center;
   gap: 0 clamp(14px, 3vw, 28px);
 }
-#mission-letters-preview .assignments-link[aria-current="page"] {
+#mission-letters-preview :is(.assignments-link, .baptisms-link)[aria-current="page"] {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: .4em;
@@ -377,4 +377,18 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   outline: 2px solid var(--blue);
   outline-offset: 3px;
   scroll-margin-block: 20px;
+}
+
+
+#mission-letters-preview .baptisms-page .assignment-table-scroll { margin-top: 28px; }
+#mission-letters-preview .baptisms-page :is(th, td):last-child { width: 128px; }
+#mission-letters-preview .baptisms-page td { vertical-align: middle; }
+#mission-letters-preview .baptisms-page td a { display: inline-block; vertical-align: middle; }
+#mission-letters-preview .baptisms-page td img {
+  display: block;
+  width: 100px;
+  height: 75px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #edf3f7;
 }
