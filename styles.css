@@ -99,7 +99,19 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   }
   #mission-letters-preview .cover-slide.current { opacity: 1; }
   #mission-letters-preview .cover figcaption { align-items: center; }
-  #mission-letters-preview .photo-caption { flex: 0 0 100%; min-height: 3.1em; margin: 3px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  #mission-letters-preview .photo-caption {
+    flex: 0 0 100%;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    height: 4.5em;
+    overflow: hidden;
+    margin: 3px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
   #mission-letters-preview .photo-actions { display: flex; gap: 4px; }
   #mission-letters-preview .photo-actions button {
     min-height: 44px;
@@ -196,6 +208,9 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .letter-photos figure { margin: 0; }
 #mission-letters-preview .letter-photos a { display: inline-block; max-width: 100%; vertical-align: top; }
 #mission-letters-preview .letter-photos img { max-width: 100%; height: auto; display: block; }
+#mission-letters-preview .letter .inline-asset { display: inline-block; margin-inline: .16em; vertical-align: middle; }
+#mission-letters-preview .letter :is(ol, ul) { margin: 0 0 16px; padding-inline-start: 1.5em; }
+#mission-letters-preview .letter li + li { margin-block-start: 8px; }
 #mission-letters-preview .letter-photos .photo-note { margin: 0; color: var(--secondary-ink); font-size: 0.9rem; }
 #mission-letters-preview .letter a { overflow-wrap: anywhere; }
 #mission-letters-preview .letter-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); }

@@ -291,6 +291,19 @@
   let interval;
   let loading = false;
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const captionLimit = 100;
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter() : null;
+
+  function shortenCaption(text) {
+    const characters = segmenter
+      ? Array.from(segmenter.segment(text), (part) => part.segment)
+      : Array.from(text);
+    if (characters.length <= captionLimit) return text;
+
+    const excerpt = characters.slice(0, captionLimit - 1).join('');
+    const wordBoundary = excerpt.lastIndexOf(' ');
+    return (wordBoundary > 75 ? excerpt.slice(0, wordBoundary) : excerpt).trimEnd() + '…';
+  }
 
   function shuffle() {
     remaining = photos.map((_, index) => index);
@@ -316,7 +329,7 @@
       entering.src = source;
       await entering.decode();
       entering.alt = description;
-      caption.textContent = originalCaption || description;
+      caption.textContent = shortenCaption(originalCaption || description);
       entering.removeAttribute('aria-hidden');
       entering.classList.add('current');
       leaving.setAttribute('aria-hidden', 'true');
