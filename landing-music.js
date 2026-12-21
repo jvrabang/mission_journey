@@ -14,6 +14,7 @@
   player.addEventListener('play', syncButton);
   player.addEventListener('pause', syncButton);
   player.addEventListener('ended', syncButton);
+  syncButton();
 
   button.addEventListener('click', async () => {
     status.hidden = true;
