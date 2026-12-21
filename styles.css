@@ -125,7 +125,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   }
   #mission-letters-preview .mission-introduction {
     display: grid;
-    grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr);
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.45fr);
     align-items: start;
     gap: 16px 35px;
     padding: 30px var(--gutter) 36px;
@@ -135,6 +135,60 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
     font-size: clamp(27px, 4vw, 39px);
     line-height: 1.12;
     letter-spacing: -.04em;
+  }
+  #mission-letters-preview .mission-introduction-overview h3 {
+    margin: 18px 0 9px;
+    color: var(--gold-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  #mission-letters-preview .mission-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+  #mission-letters-preview .mission-timeline li {
+    position: relative;
+    padding: 0 0 13px 20px;
+    line-height: 1.38;
+  }
+  #mission-letters-preview .mission-timeline li:last-child { padding-bottom: 0; }
+  #mission-letters-preview .mission-timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 4px;
+    inset-block: 8px -8px;
+    border-inline-start: 1px solid #d5bd94;
+  }
+  #mission-letters-preview .mission-timeline li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset-inline-start: 0;
+    inset-block-start: 4px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--gold-text);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  #mission-letters-preview .mission-timeline li:first-child::before,
+  #mission-letters-preview .mission-timeline li:last-child::before { background: var(--gold); }
+  #mission-letters-preview .mission-timeline time {
+    display: block;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  #mission-letters-preview .mission-timeline li > span {
+    display: block;
+    color: var(--ink);
+    font-size: 14px;
+    margin-top: 2px;
   }
   #mission-letters-preview .mission-introduction-text {
     max-width: 64ch;
