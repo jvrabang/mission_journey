@@ -1,4 +1,8 @@
-body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .site-header { max-width: 1080px; margin: 0 auto; }
+body { margin: 0; }
+#mission-letters-preview :is(main, .site-header-inner, .site-footer-inner) {
+  max-width: 1080px;
+  margin: 0 auto;
+}
 
   #mission-letters-preview {
     color-scheme: light;
@@ -20,7 +24,9 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   #mission-letters-preview * { box-sizing: border-box; }
   #mission-letters-preview a { color: var(--blue); }
   #mission-letters-preview .site-header {
-    border-bottom: 1px solid var(--rule);
+    background: #17678a;
+  }
+  #mission-letters-preview .site-header-inner {
     padding: 13px var(--gutter);
     display: flex;
     justify-content: space-between;
@@ -304,7 +310,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: var(--ink);
+  color: #fff;
   font: 650 14px/1.25 "DM Sans", system-ui, sans-serif;
   text-decoration: none;
 }
@@ -314,11 +320,11 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   border-radius: 999px;
 }
 #mission-letters-preview .site-tab:hover {
-  background: #f2f6fa;
+  background: rgb(255 255 255 / 12%);
 }
 #mission-letters-preview .site-tab[aria-current] {
-  background: #e9f2f7;
-  border-color: #cfe0eb;
+  background: #fff;
+  border-color: #fff;
   color: #135574;
 }
 #mission-letters-preview .nav-icon {
@@ -336,10 +342,10 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   background: #17678a;
   color: #fff;
 }
-#mission-letters-preview .site-header > .nav-link { padding-inline: 8px; }
-#mission-letters-preview .site-header > .nav-link:hover { text-decoration: underline; }
+#mission-letters-preview .site-header-inner > .nav-link { padding-inline: 8px; }
+#mission-letters-preview .site-header-inner > .nav-link:hover { text-decoration: underline; }
 #mission-letters-preview .site-header a:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 @media (max-width: 570px) {
@@ -449,4 +455,54 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   display: block;
   width: 100%;
   height: auto;
+}
+
+#mission-letters-preview .site-footer {
+  border-top: 2px solid var(--gold);
+  background: #edf4f7;
+}
+#mission-letters-preview .site-footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 4vw, 30px);
+  padding: clamp(25px, 4vw, 40px) var(--gutter);
+}
+#mission-letters-preview .purpose-stamp {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(39px, 6vw, 60px);
+  aspect-ratio: 1;
+  margin-top: 4px;
+  border: 1px dashed var(--gold-text);
+  border-radius: 4px;
+  color: var(--gold-text);
+  background: #fbf6eb;
+  font: 400 clamp(17px, 3vw, 25px)/1 system-ui, sans-serif;
+  transform: rotate(-7deg);
+}
+#mission-letters-preview .missionary-purpose {
+  min-width: 0;
+  max-width: 65ch;
+}
+#mission-letters-preview .missionary-purpose h2 {
+  margin-bottom: 4px;
+  color: var(--gold-text);
+  font: 700 11px/1.35 system-ui, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+#mission-letters-preview .missionary-purpose .purpose-lead {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font: 400 clamp(22px, 4vw, 31px)/1.14 Georgia, serif;
+}
+#mission-letters-preview .missionary-purpose p {
+  margin: 0 0 9px;
+  color: var(--secondary-ink);
+}
+#mission-letters-preview .missionary-purpose a {
+  font-size: 13px;
+  font-weight: 650;
+  text-underline-offset: 2px;
 }
