@@ -540,17 +540,20 @@ body { margin: 0; }
 #mission-letters-preview .landing-music-tab button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid #fff;
+  min-width: 70px;
+  padding: 0 10px;
+  border: 1px solid var(--rule);
   border-inline-end: 0;
   border-radius: 6px 0 0 6px;
-  background: var(--blue);
-  color: #fff;
-  font: 650 13px/1 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 1px 5px rgb(19 40 71 / 8%);
+  font: 650 12px/1 system-ui, sans-serif;
   cursor: pointer;
 }
+#mission-letters-preview .landing-music-tab button:hover { background: #edf4f7; }
 #mission-letters-preview .landing-music-tab button:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;

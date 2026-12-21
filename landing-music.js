@@ -16,7 +16,22 @@
   player.addEventListener('ended', syncButton);
   syncButton();
 
+  let previousScrollY = window.scrollY;
+
+  function startOnScroll() {
+    const currentScrollY = window.scrollY;
+    const scrollingDown = currentScrollY > previousScrollY && currentScrollY > 0;
+    previousScrollY = currentScrollY;
+    if (!scrollingDown) return;
+
+    window.removeEventListener('scroll', startOnScroll);
+    if (player.paused) player.play().catch(syncButton);
+  }
+
+  window.addEventListener('scroll', startOnScroll, { passive: true });
+
   button.addEventListener('click', async () => {
+    window.removeEventListener('scroll', startOnScroll);
     status.hidden = true;
     if (!player.paused && !player.ended) {
       player.pause();
