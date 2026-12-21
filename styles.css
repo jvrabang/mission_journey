@@ -342,3 +342,18 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   font-size: 13px;
   font-weight: 650;
 }
+
+#mission-letters-preview .companion-photo-placeholder,
+#mission-letters-preview .companion-photo { aspect-ratio: 3 / 4; }
+#mission-letters-preview .companion-photo { display: block; background: #edf3f7; }
+#mission-letters-preview .companion-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#mission-letters-preview .companion-grid li:target {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  scroll-margin-block: 20px;
+}
