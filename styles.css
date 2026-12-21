@@ -28,17 +28,6 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
     flex-wrap: wrap;
     gap: 4px 18px;
   }
-  #mission-letters-preview .site-header a {
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 9px;
-    font-weight: 650;
-  }
-  #mission-letters-preview .brand { font: 600 23px/1.1 Georgia, serif; }
-  #mission-letters-preview .brand span { color: var(--gold-text); font: 22px/1 system-ui, sans-serif; }
-  #mission-letters-preview .nav-link { font-size: 13px; }
   #mission-letters-preview .welcome {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -75,8 +64,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
     font-weight: 650;
     text-decoration: none;
   }
-  #mission-letters-preview .browse:hover,
-  #mission-letters-preview .site-header a:hover { text-decoration: underline; }
+  #mission-letters-preview .browse:hover { text-decoration: underline; }
   #mission-letters-preview .cover {
     width: min(100%, 315px);
     justify-self: center;
@@ -255,15 +243,56 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 clamp(14px, 3vw, 28px);
+  gap: 6px;
 }
-#mission-letters-preview :is(.assignments-link, .baptisms-link)[aria-current="page"] {
+#mission-letters-preview .site-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: .4em;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
+  font: 650 14px/1.25 "DM Sans", system-ui, sans-serif;
+  text-decoration: none;
 }
+#mission-letters-preview .site-tab {
+  padding: 5px 13px 5px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+#mission-letters-preview .site-tab:hover {
+  background: #f2f6fa;
+}
+#mission-letters-preview .site-tab[aria-current] {
+  background: #e9f2f7;
+  border-color: #cfe0eb;
+  color: #135574;
+}
+#mission-letters-preview .nav-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #f1f5f8;
+  color: #17678a;
+  font: 700 16px/1 system-ui, sans-serif;
+}
+#mission-letters-preview .site-tab[aria-current] .nav-icon {
+  background: #17678a;
+  color: #fff;
+}
+#mission-letters-preview .site-header > .nav-link { padding-inline: 8px; }
+#mission-letters-preview .site-header > .nav-link:hover { text-decoration: underline; }
+#mission-letters-preview .site-header a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (max-width: 570px) {
+  #mission-letters-preview .site-header a { font-size: 13px; }
+  #mission-letters-preview .site-tab { padding-inline-end: 9px; }
+}
+
 #mission-letters-preview .assignments-page {
   padding: clamp(30px, 5vw, 58px) var(--gutter) 70px;
 }
@@ -354,7 +383,7 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 }
 
 /* Keep both companions in view when framing the original photo as a square. */
-#mission-letters-preview #tyler-j-echard img { object-position: center 5%; }
+#mission-letters-preview :is(#tyler-j-echard, [data-companion="tyler-j-echard"]) img { object-position: center 5%; }
 /* The subjects in this image are too far apart for a square crop. */
 #mission-letters-preview #gabriel-t-davis .companion-photo::before {
   content: "";
@@ -364,14 +393,14 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   filter: blur(14px);
   opacity: .38;
 }
-#mission-letters-preview #gabriel-t-davis img { object-fit: contain; }
-#mission-letters-preview #kouta-b-morata img { object-position: 32% center; }
-#mission-letters-preview #james-kyle-b-illorin img { object-position: 41% center; }
-#mission-letters-preview #angel-m-camposano img { object-position: 30% center; }
-#mission-letters-preview #lehi-o-gomez img { object-position: 25% center; }
-#mission-letters-preview #khing-d-escoton img { object-position: 60% center; }
-#mission-letters-preview #john-dave-a-ugay img { object-position: 70% center; }
-#mission-letters-preview #kevin-i-gatchalian img { object-position: 37% center; }
+#mission-letters-preview :is(#gabriel-t-davis, [data-companion="gabriel-t-davis"]) img { object-fit: contain; }
+#mission-letters-preview :is(#kouta-b-morata, [data-companion="kouta-b-morata"]) img { object-position: 32% center; }
+#mission-letters-preview :is(#james-kyle-b-illorin, [data-companion="james-kyle-b-illorin"]) img { object-position: 41% center; }
+#mission-letters-preview :is(#angel-m-camposano, [data-companion="angel-m-camposano"]) img { object-position: 30% center; }
+#mission-letters-preview :is(#lehi-o-gomez, [data-companion="lehi-o-gomez"]) img { object-position: 25% center; }
+#mission-letters-preview :is(#khing-d-escoton, [data-companion="khing-d-escoton"]) img { object-position: 60% center; }
+#mission-letters-preview :is(#john-dave-a-ugay, [data-companion="john-dave-a-ugay"]) img { object-position: 70% center; }
+#mission-letters-preview :is(#kevin-i-gatchalian, [data-companion="kevin-i-gatchalian"]) img { object-position: 37% center; }
 
 #mission-letters-preview .companion-grid li:target {
   outline: 2px solid var(--blue);
@@ -390,5 +419,27 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
   height: 75px;
   object-fit: contain;
   border-radius: 3px;
+  background: #edf3f7;
+}
+
+#mission-letters-preview .companion-assignment-table { min-width: 42rem; }
+#mission-letters-preview .companion-assignment-table td { vertical-align: middle; }
+#mission-letters-preview .companion-assignment-table :is(th, td):last-child { width: 132px; }
+#mission-letters-preview .assignment-photos { display: flex; gap: 6px; }
+#mission-letters-preview .assignment-photos :is(.companion-photo, .assignment-photo-missing) {
+  flex: 0 0 48px;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+#mission-letters-preview .assignment-photos .companion-photo:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+#mission-letters-preview .assignment-photo-missing {
+  display: grid;
+  place-items: center;
+  color: var(--secondary-ink);
   background: #edf3f7;
 }
