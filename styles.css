@@ -507,3 +507,12 @@ body { margin: 0; }
   font-weight: 650;
   text-underline-offset: 2px;
 }
+
+#mission-letters-preview .reply-redaction {
+  display: inline-block;
+  width: min(8em, 100%);
+  height: .85em;
+  vertical-align: -.05em;
+  border-radius: 2px;
+  background: #111;
+}
