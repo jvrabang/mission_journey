@@ -214,3 +214,23 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .letter-photos .photo-note { margin: 0; color: var(--secondary-ink); font-size: 0.9rem; }
 #mission-letters-preview .letter a { overflow-wrap: anywhere; }
 #mission-letters-preview .letter-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); }
+
+#mission-letters-preview .email-replies { margin-top: 35px; padding-top: 18px; border-top: 2px solid var(--gold); }
+#mission-letters-preview .email-replies h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; }
+#mission-letters-preview .reply-count { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 5px; border-radius: 20px; color: var(--blue); background: #ecf4f8; font: 650 12px/1 system-ui,sans-serif; }
+#mission-letters-preview .email-reply-list { list-style: none; padding: 0; margin: 0; }
+#mission-letters-preview .email-reply-list > li { padding: 14px 0; }
+#mission-letters-preview .email-reply-list > li + li { border-top: 1px solid var(--rule); margin-top: 0; }
+#mission-letters-preview .email-reply { display: grid; grid-template-columns: 35px minmax(0,1fr); gap: 12px; align-items: start; }
+#mission-letters-preview .email-reply-initials { width: 35px; height: 35px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--blue); background: #ecf4f8; font: 650 12px/1 system-ui,sans-serif; }
+#mission-letters-preview .email-reply-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin: 0 0 3px; }
+#mission-letters-preview .email-reply-header h3 { margin: 0; color: var(--ink); font: 700 14px/1.5 system-ui,sans-serif; }
+#mission-letters-preview .email-reply-header time { color: var(--secondary-ink); font-size: 12px; }
+#mission-letters-preview .email-reply p { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#mission-letters-preview .email-reply p:last-child { margin-bottom: 0; }
+#mission-letters-preview .email-sub-replies { list-style: none; margin: 14px 0 0 6px; padding: 0 0 0 14px; border-left: 2px solid var(--rule); }
+#mission-letters-preview .email-sub-replies > li + li { margin-top: 16px; }
+#mission-letters-preview .email-sub-replies .email-reply { grid-template-columns: 29px minmax(0,1fr); gap: 9px; }
+#mission-letters-preview .email-sub-replies .email-reply-initials { width: 29px; height: 29px; font-size: 10px; }
+#mission-letters-preview .reply-jump { font-size: 13px; margin-inline-start: 14px; }
+#mission-letters-preview .reply-status { color: var(--secondary-ink); font-size: 13px; }
