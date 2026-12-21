@@ -355,7 +355,16 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 
 /* Keep both companions in view when framing the original photo as a square. */
 #mission-letters-preview #tyler-j-echard img { object-position: center 5%; }
-#mission-letters-preview #gabriel-t-davis img { object-position: 44% center; }
+/* The subjects in this image are too far apart for a square crop. */
+#mission-letters-preview #gabriel-t-davis .companion-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat url("companion-photos/gabriel-t-davis.png");
+  filter: blur(14px);
+  opacity: .38;
+}
+#mission-letters-preview #gabriel-t-davis img { object-fit: contain; }
 #mission-letters-preview #kouta-b-morata img { object-position: 32% center; }
 #mission-letters-preview #james-kyle-b-illorin img { object-position: 41% center; }
 #mission-letters-preview #angel-m-camposano img { object-position: 30% center; }
