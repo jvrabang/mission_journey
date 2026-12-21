@@ -493,6 +493,7 @@ body { margin: 0; }
   text-transform: uppercase;
 }
 #mission-letters-preview .missionary-purpose .purpose-lead {
+  display: block;
   margin: 0 0 8px;
   color: var(--blue);
   font: 400 clamp(22px, 4vw, 31px)/1.14 Georgia, serif;
