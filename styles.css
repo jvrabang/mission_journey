@@ -234,3 +234,6 @@ body { margin: 0; } #mission-letters-preview main, #mission-letters-preview .sit
 #mission-letters-preview .email-sub-replies .email-reply-initials { width: 29px; height: 29px; font-size: 10px; }
 #mission-letters-preview .reply-jump { font-size: 13px; margin-inline-start: 14px; }
 #mission-letters-preview .reply-status { color: var(--secondary-ink); font-size: 13px; }
+
+#mission-letters-preview .reply-image { display: block; width: fit-content; max-width: 100%; margin-top: 8px; }
+#mission-letters-preview .reply-image img { display: block; max-width: 100%; height: auto; }
